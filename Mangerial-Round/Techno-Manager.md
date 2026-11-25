@@ -340,3 +340,51 @@ scale the database because high CPU could be caused by inefficient queries, exce
                    node as reader . So that we can scale reader and writer node separately depend on query.
 
 ---
+
+## 16. How you will define connection pool size
+
+In Spring Boot, you typically define the database connection pool size using the HikariCP configuration in 
+application.properties or application.yml.
+
+        spring:
+          datasource:
+            hikari:
+                maximum-pool-size: 20
+                minimum-idle: 5
+                connection-timeout: 30000
+                idle-timeout: 600000
+                max-lifetime: 1800000
+
+Suppose your application receives 100 concurrent HTTP requests.
+- Pool size = 20: at most 20 database connections can be checked out simultaneously by that application instance.
+- If all 20 are busy, additional requests needing a connection wait for one to become available.
+- If no connection becomes available within 30 seconds, connection acquisition times out.
+
+**Important for microservices:** pool size applies to each application instance. If you run 5 instances with a maximum pool 
+size of 20, they could collectively use up to 100 database connections. Make sure the database can handle the total 
+across all services and instances.
+
+**How to choose Connection Size**
+It depend upon the number request we received and the database response time for the request , if we received 100 request 
+per sec and db response time also in mill second then those request can reused existing connection.
+
+----
+
+## 17. how you will make sure the sequence of Kafka msg in order for same type of msg.
+
+Suppose customers place orders, and each order generates events such as CREATED, PAID, and SHIPPED. 
+We must process events for the same order in the correct sequence.
+
+      Message	  OrderID(Kafka key)	Event
+        M1	        ORD-101	           CREATED
+        M2	        ORD-202	           CREATED
+        M3	        ORD-101	            PAID
+        M4	        ORD-101	           SHIPPED
+        M5	        ORD-202	            PAID
+
+Expected behavior:
+**Partition 0** - ORD-101: CREATED → PAID → SHIPPED
+**Partition 1** - ORD-202: CREATED → PAID
+
+- Kafka uses the key to route events for the same entity to the same partition
+- Events for different orders can be processed in parallel.
