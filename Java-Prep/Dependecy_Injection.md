@@ -64,3 +64,17 @@ public class EmployeeService {
     private EmployeeRepository repository;
 }
 ```
+
+Question: Why is Constructor Injection preferred over Field Injection?
+
+You can answer:
+
+"Constructor Injection is preferred over Field Injection because it makes dependencies explicit and ensures that all mandatory dependencies are available when the object is created.
+
+It also allows us to declare dependencies as final, which supports immutability.
+
+Another advantage is testability. We can easily create an object and pass mock dependencies without starting the Spring container.
+
+In Field Injection, Spring injects dependencies using reflection, which hides dependencies and makes unit testing more difficult.
+
+That's why Constructor Injection is considered the best practice in Spring Boot."
