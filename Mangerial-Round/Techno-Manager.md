@@ -53,7 +53,7 @@ Check whether they are occasionally failing.
 - Environment variable change?
 
 ---
- ### 3.Response time keeps increasing over time, even though traffic is stable. What could be happening?
+ ## 3.Response time keeps increasing over time, even though traffic is stable. What could be happening?
 
 I would analyze the database for slow queries, missing indexes, lock contention, or long-running transactions
 that may have degraded performance over time. I would also verify whether external dependencies such as other microservices,
