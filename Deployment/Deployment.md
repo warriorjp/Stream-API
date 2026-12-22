@@ -58,6 +58,10 @@ Commonly used in Kubernetes.
 
 Maintain two environments:
 
+<div style="margin-left:3rem">
+   <img src="./image/blue-green.png" width="600" />
+</div>
+
 ```text
 Blue  → Live Production
 Green → New Version
@@ -81,7 +85,9 @@ Green ✅
 
 ## 4. Canary Deployment
 
-Release to a small percentage of users first.
+<div style="margin-left:3rem">
+   <img src="./image/canry-deployment.png" width="600" />
+</div>
 
 ```text
 90% → Version 1
