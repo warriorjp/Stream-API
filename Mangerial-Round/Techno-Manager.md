@@ -388,3 +388,17 @@ Expected behavior:
 
 - Kafka uses the key to route events for the same entity to the same partition
 - Events for different orders can be processed in parallel.
+
+---
+
+## 18 . How can you migrate a production database to a completely new database without downtime?
+
+I would follow a two-step approach:
+
+**1. Initial Data Snapshot:** Take a consistent snapshot of the existing database and restore it into the new database while the application continues running.
+
+**2. Enable CDC:** Enable Change Data Capture to continuously capture new INSERT, UPDATE and DELETE operations from the old database and replicate them to the new database.
+
+Once the initial data migration is complete and CDC replication lag reaches zero, I would perform a controlled cutover, ensure all pending transactions are replicated, and switch the application connection to the new database.
+
+This approach minimizes downtime and helps prevent data loss.
