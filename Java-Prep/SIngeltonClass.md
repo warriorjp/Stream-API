@@ -6,7 +6,9 @@ Singleton ensures a class has only one instance in the entire JVM and provides a
 
 Types of Singleton implementations
 There are several ways to implement Singleton in Java.
+
 A. Lazy Initialization Singleton
+
 In this approach, the object is created only when it is needed for the first time.
 
  ``` 
