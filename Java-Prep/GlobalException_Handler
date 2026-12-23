@@ -1,3 +1,94 @@
+Global Exception Handling in Spring Boot – Complete Interview Notes
+Global Exception Handling in Spring Boot is a mechanism to handle exceptions from different controllers at a centralized location, instead of writing try-catch blocks in every controller.
+
+In Spring Boot, we commonly use:
+- @RestControllerAdvice
+- @ControllerAdvice
+- @ExceptionHandler
+Let's understand with a practical example.
+1. Why do we need Global Exception Handling?
+Imagine we have three REST APIs:
+1. User API
+2. Order API
+3. Payment API
+All three APIs can throw exceptions.
+
+Without global exception handling, we might write separate try-catch blocks in every controller.
+
+Without global exception handling:
+
+```
+@RestController
+public class UserController {
+
+    @GetMapping("/user/{id}")
+    public User getUser(@PathVariable Long id) {
+
+        try {
+            return userService.getUser(id);
+
+        } catch (Exception e) {
+            throw new RuntimeException("Something went wrong");
+        }
+    }
+}
+```
+We would need similar exception-handling code in OrderController and PaymentController.
+
+Problems:
+- Duplicate code.
+- Difficult to maintain.
+- Different APIs may return different error formats.
+- Controllers become unnecessarily complex.
+Solution: Create one centralized exception handler.
+2. What is @RestControllerAdvice?
+@RestControllerAdvice is an annotation used to handle exceptions globally across REST controllers.
+
+It combines:
+
+```
+@ControllerAdvice
+@ResponseBody
+
+```
+
+It allows us to define exception-handling methods in one centralized class. Their return values are written directly to the HTTP response body.
+
+Example:
+
+```
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handleException(Exception ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(ex.getMessage());
+    }
+}
+```
+
+Now exceptions matching this handler from your controllers can be handled centrally.
+3. What is @ExceptionHandler?
+@ExceptionHandler is used to specify which exception a particular method should handle.
+
+Example:
+
+```
+@ExceptionHandler(UserNotFoundException.class)
+public ResponseEntity<String> handleUserNotFound(
+        UserNotFoundException ex) {
+
+    return ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(ex.getMessage());
+}
+
+```
+
+Whenever UserNotFoundException is thrown from a controller handled by this advice, this method can handle it.
 
 --------------------------------CREATE-CUSTOME-EXCEPTION-CLASS----------------------------------------------------------------
 public class ResourceNotFoundException extends RuntimeException {
