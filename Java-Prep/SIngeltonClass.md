@@ -4,7 +4,7 @@
 
 Singleton ensures a class has only one instance in the entire JVM and provides a single global point of access to it. Common real world use cases are logger classes, configuration managers, thread pools, cache objects, and driver/connection managers.
 
-5. Types of Singleton implementations
+Types of Singleton implementations
 There are several ways to implement Singleton in Java.
 A. Lazy Initialization Singleton
 In this approach, the object is created only when it is needed for the first time.
