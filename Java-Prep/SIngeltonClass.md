@@ -39,7 +39,9 @@ Disadvantage:
 
 If two threads enter getInstance() simultaneously, both might see instance == null and create separate objects.
 Not thread-safe
+
 B. Eager Initialization Singleton
+
 Here, the object is created when the class is initialized.
 
 ``` 
@@ -65,7 +67,9 @@ Disadvantage:
 
 - Object is created even if nobody uses it.
 Thread-safe
+
 C. Synchronized Method Singleton
+
 To solve the thread-safety issue in lazy initialization, we can use synchronized.
 ```
 public class Singleton {
@@ -95,9 +99,12 @@ So, if two threads call getInstance():
 3. Thread 1 releases the lock.
 4. Thread 2 acquires the lock and sees the existing object.
 5. Thread 2 returns the same object.
+   
 Disadvantage: Every call requires acquiring the lock, even after the object is created.
 Thread-safe
+
 D. Double-Checked Locking Singleton
+
 This approach improves performance by avoiding synchronization after the instance has been created.
 ```
 public class Singleton {
@@ -136,7 +143,9 @@ if (instance == null)
 
 
 After acquiring the lock, checks again because another thread might have created the object while the current thread was waiting.
+
 Why volatile?
+
 private static volatile Singleton instance;
 
 
