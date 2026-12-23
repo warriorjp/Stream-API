@@ -1223,6 +1223,31 @@ Kafka guarantees at-least-once delivery, so duplicates are possible. I make my c
 ID in the message. Before processing, I check whether the event has already been processed using a database table or Redis.
 I commit the Kafka offset only after successful processing.
 
+---
+
+### 33. when we define a thread pool of size 100. then 100 threads are created immediately?
+
+  **Case:** newFixedThreadPool(100) : 
+  
+  No, all 100 threads are not created immediately.
+  
+- Initially, 0 worker threads may exist.
+- When you submit the first task, a worker thread is created.
+- As you submit more tasks, additional threads are created.
+- Eventually, it can create up to 100 worker threads.
+- Once created, they are reused for subsequent tasks.
+
+ If **150** tasks are created, then the remaining 50 tasks wait in the queue until a worker becomes available. 
+
+---
+---
+---
+---
+---
+---
+---
+
+
 
 
 
