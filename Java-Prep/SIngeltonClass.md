@@ -8,7 +8,9 @@ Singleton ensures a class has only one instance in the entire JVM and provides a
 There are several ways to implement Singleton in Java.
 A. Lazy Initialization Singleton
 In this approach, the object is created only when it is needed for the first time.
-public class Singleton {
+
+ ``` 
+ public class Singleton {
 
     private static Singleton instance;
 
@@ -23,6 +25,7 @@ public class Singleton {
         return instance;
     }
 }
+```
 
 
 Advantages:
@@ -36,6 +39,8 @@ If two threads enter getInstance() simultaneously, both might see instance == nu
 Not thread-safe
 B. Eager Initialization Singleton
 Here, the object is created when the class is initialized.
+
+``` 
 public class Singleton {
 
     private static final Singleton instance =
@@ -47,6 +52,7 @@ public class Singleton {
         return instance;
     }
 }
+```
 
 
 Advantages:
@@ -59,6 +65,7 @@ Disadvantage:
 Thread-safe
 C. Synchronized Method Singleton
 To solve the thread-safety issue in lazy initialization, we can use synchronized.
+```
 public class Singleton {
 
     private static Singleton instance;
@@ -74,6 +81,7 @@ public class Singleton {
         return instance;
     }
 }
+```
 
 
 How does synchronized work?
@@ -89,6 +97,7 @@ Disadvantage: Every call requires acquiring the lock, even after the object is c
 Thread-safe
 D. Double-Checked Locking Singleton
 This approach improves performance by avoiding synchronization after the instance has been created.
+```
 public class Singleton {
 
     private static volatile Singleton instance;
@@ -110,6 +119,7 @@ public class Singleton {
         return instance;
     }
 }
+```
 
 
 Why two null checks?
