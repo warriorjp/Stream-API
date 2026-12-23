@@ -4,6 +4,138 @@
 
 Singleton ensures a class has only one instance in the entire JVM and provides a single global point of access to it. Common real world use cases are logger classes, configuration managers, thread pools, cache objects, and driver/connection managers.
 
+5. Types of Singleton implementations
+There are several ways to implement Singleton in Java.
+A. Lazy Initialization Singleton
+In this approach, the object is created only when it is needed for the first time.
+public class Singleton {
+
+    private static Singleton instance;
+
+    private Singleton() {}
+
+    public static Singleton getInstance() {
+
+        if (instance == null) {
+            instance = new Singleton();
+        }
+
+        return instance;
+    }
+}
+
+
+Advantages:
+- Object is created only when required.
+- Simple implementation.
+Disadvantage:
+
+- Not thread-safe.
+
+If two threads enter getInstance() simultaneously, both might see instance == null and create separate objects.
+Not thread-safe
+B. Eager Initialization Singleton
+Here, the object is created when the class is initialized.
+public class Singleton {
+
+    private static final Singleton instance =
+            new Singleton();
+
+    private Singleton() {}
+
+    public static Singleton getInstance() {
+        return instance;
+    }
+}
+
+
+Advantages:
+- Thread-safe through Java class initialization.
+- Simple implementation.
+- No explicit synchronization required.
+Disadvantage:
+
+- Object is created even if nobody uses it.
+Thread-safe
+C. Synchronized Method Singleton
+To solve the thread-safety issue in lazy initialization, we can use synchronized.
+public class Singleton {
+
+    private static Singleton instance;
+
+    private Singleton() {}
+
+    public static synchronized Singleton getInstance() {
+
+        if (instance == null) {
+            instance = new Singleton();
+        }
+
+        return instance;
+    }
+}
+
+
+How does synchronized work?
+Only one thread at a time can execute the synchronized method for the class-level lock.
+
+So, if two threads call getInstance():
+1. Thread 1 acquires the lock.
+2. Thread 1 checks and creates the object.
+3. Thread 1 releases the lock.
+4. Thread 2 acquires the lock and sees the existing object.
+5. Thread 2 returns the same object.
+Disadvantage: Every call requires acquiring the lock, even after the object is created.
+Thread-safe
+D. Double-Checked Locking Singleton
+This approach improves performance by avoiding synchronization after the instance has been created.
+public class Singleton {
+
+    private static volatile Singleton instance;
+
+    private Singleton() {}
+
+    public static Singleton getInstance() {
+
+        if (instance == null) {
+
+            synchronized (Singleton.class) {
+
+                if (instance == null) {
+                    instance = new Singleton();
+                }
+            }
+        }
+
+        return instance;
+    }
+}
+
+
+Why two null checks?
+First check:
+if (instance == null)
+
+
+Checks whether the object already exists. If it exists, there is no need to acquire the lock.
+
+Second check:
+if (instance == null)
+
+
+After acquiring the lock, checks again because another thread might have created the object while the current thread was waiting.
+Why volatile?
+private static volatile Singleton instance;
+
+
+volatile provides:
+1. Visibility of the instance reference across threads.
+2. Memory-ordering guarantees that prevent unsafe publication of an incompletely initialized object.
+Without volatile, another thread could potentially observe a non-null reference before object initialization is safely visible.
+
+Important: volatile alone does not prevent two threads from creating objects. Synchronization handles mutual exclusion.
+Thread-safe
+
 **Basic Version**
 
 ```java
