@@ -50,6 +50,7 @@ consistently deliver quality solutions while supporting my team.
 ## 8. Why are you looking for a job change?
 
 **Answer:** 
+
 **If your manager or workplace was difficult**
 I realised that the work environment and management style were not the right fit for me in the long term. However, the experience taught me a lot about the kind of environment where I perform my best. I'm now looking for a collaborative workplace where I can contribute meaningfully, continue learning, and grow over the long term.
 
@@ -65,8 +66,11 @@ looking for meaningful work and continuous learning.
 
 ## 10. What are your strengths?
 
-**Answer:** Quick learner, ownership, reliability, strong debugging
-skills, adaptability, teamwork, and continuous learning.
+One of my key strengths is that I am someone who is comfortable taking risks and stepping outside my comfort zone.
+In my current organization, I have consistently taken ownership of multiple challenging and complex tasks, even when they required me to learn something new or deal with unfamiliar situations.
+I believe in taking challenges as opportunities to learn and grow. I make sure to understand the requirements, plan the execution, collaborate with the team, and deliver the expected results.
+I'm happy to say that I have successfully delivered several such challenging assignments and have also received appreciation and awards from my organization for my contributions.
+So, I would say that my willingness to take on challenges, combined with ownership and a result-oriented mindset, is one of my biggest strengths.
 
 ## 11. What are your weaknesses?
 
@@ -118,6 +122,9 @@ If the team still decides on a different approach, I respect the decision and fu
 
 If I still have strong concerns, I document the risks and assumptions so they're visible to everyone. If those risks materialize later, we can revisit the decision based on evidence rather than opinions.
 
-## If another company offer you double salary, will you leave us?
+## 19 .If another company offer you double salary, will you leave us?
 
 I would definitely consider any opportunity carefully, because compensation is a practical factor. However, my decision wouldn't be based  on salary. I would also consider the role, learning opportunities, work environment, career growth, and the overall value I’m getting from the organisation. If I’m continuing to grow, learning, and making meaningful contributions here, I wouldn’t make a decision purely based on short-term financial gain.
+
+
+
