@@ -1225,7 +1225,7 @@ I commit the Kafka offset only after successful processing.
 
 ---
 
-### 33. when we define a thread pool of size 100. then 100 threads are created immediately?
+## 33. when we define a thread pool of size 100. then 100 threads are created immediately?
 
   **Case:** newFixedThreadPool(100) : 
   
@@ -1240,6 +1240,102 @@ I commit the Kafka offset only after successful processing.
  If **150** tasks are created, then the remaining 50 tasks wait in the queue until a worker becomes available. 
 
 ---
+## 34. When to use an abstract class and an interface 
+
+- **Abstract class:** Use when multiple classes share common properties, state, and behaviour.
+
+Suppose you are developing an application for different types of vehicles.
+
+Every vehicle has:
+
+- Brand
+- Model
+- Speed
+- Common functionality like starting and stopping.
+
+But every vehicle starts differently.
+
+```java
+
+    abstract class Vehicle {
+    
+        String brand;
+        int speed;
+    
+        Vehicle(String brand, int speed) {
+            this.brand = brand;
+            this.speed = speed;
+        }
+    
+        // Common implementation
+        void stop() {
+            System.out.println("Vehicle stopped");
+        }
+    
+        // Different implementation
+        abstract void start();
+    }
+
+```
+Because:
+- Car and Bike share common properties.
+- Both share common functionality (stop()).
+- Both have their own implementation of start().
+- We want to maintain common state such as brand and speed.
+
+- **Interface:** Use when multiple classes need to follow the same contract or capability, even if they are unrelated.
+
+Now imagine you are developing a payment application.
+
+You support:
+
+- Credit Card Payment
+- UPI Payment
+- Net Banking Payment
+
+All payment methods must provide a pay() operation.
+
+But their internal implementation is completely different.
+
+```java
+interface Payment {
+
+    void pay(double amount);
+}
+
+class UpiPayment implements Payment {
+
+    @Override
+    public void pay(double amount) {
+        System.out.println("Payment using UPI: " + amount);
+    }
+}
+
+class CardPayment implements Payment {
+
+    @Override
+    public void pay(double amount) {
+        System.out.println("Payment using Card: " + amount);
+    }
+}
+
+class PaypalPayment implements Payment {
+
+    @Override
+    public void pay(double amount) {
+        System.out.println("Payment using PayPal: " + amount);
+    }
+}
+
+```
+
+Why did we use an interface?
+
+- All payment methods follow the same contract.
+- Their internal implementation is different.
+- We can add new payment methods without changing PaymentService.
+- We can easily replace one implementation with another.
+
 ---
 ---
 ---
