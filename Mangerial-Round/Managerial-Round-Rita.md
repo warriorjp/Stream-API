@@ -28,3 +28,48 @@ and taking ownership of assigned responsibilities.
 
 At this stage of my career, I want to strengthen my technical expertise while gradually growing towards a role where I can contribute 
 to system design, technical decisions, and overall project delivery.”
+
+## 2. How do you handle conflicts within your team?
+**Answer:** 
+I stay calm, understand both sides without taking sides, encourage open communication, and help the team reach common ground. I always remind everyone that we're working toward the same business goal.
+
+## 3: Describe a time you managed a difficult stakeholder.
+**Answer:** 
+“One example I can share is a production issue related to ESG data uploads in our Model Portfolio Management platform.
+
+Situation:
+
+In our application, we have a scheduler that runs daily at 2 AM GMT. It calls a Planeta endpoint to fetch portfolio configurations set up by portfolio managers. These configurations contain ESG attributes, exclusions, and other portfolio-related information required for the Barra optimization workflow.
+
+One day, I noticed that ESG uploads for all the portfolios were being marked as ‘Not Applicable’ on the UI. As a result, the ESG data was not getting uploaded, which could lead to incorrect information being used during portfolio rebalancing.
+
+Task:
+
+Since this was a production issue affecting multiple portfolios, my immediate responsibility was to identify the root cause, restore the expected functionality, and coordinate with the Planeta team because they owned the endpoint providing the portfolio configuration.
+
+Action:
+
+I started by analysing the production logs and comparing the API request and response payloads with the previous working behaviour.
+
+During the investigation, I found that the ESG attributes were previously received inside the strategyAttribute array, but the response structure had changed and the attributes were now coming inside the groupOfStrategyAttribute array.
+
+Our existing mapping logic was only reading the original array. Because of this, the ESG values were mapped as null, and the application displayed them as ‘Not Applicable’.
+
+Since this was impacting production, I prioritised a quick fix. I updated the mapping logic to handle ESG attributes from both arrays, so the application could correctly process the data regardless of which array contained the attributes.
+
+At the same time, I connected with the Planeta team to understand why the response structure had changed, what had caused the change, and why our team had not been informed about it.
+
+I explained the production impact, shared the relevant payload differences, and worked with them to investigate the underlying change.
+
+Result:
+
+We addressed the mapping issue so that ESG attributes could be processed from either response structure, preventing the application from incorrectly treating those values as unavailable.
+
+It also highlighted the importance of communication and backward compatibility when making changes to APIs consumed by multiple teams.
+
+My key learning was that handling a production issue is not just about fixing the code. It is equally important to communicate with dependent teams, understand the root cause, and ensure similar issues are avoided in the future.”
+Likely follow-up questions
+
+### 1. Why did you support both arrays instead of changing the existing mapping?
+
+“Because the immediate priority was to restore production functionality without breaking compatibility with the existing response structure. Supporting both arrays allowed the application to handle the old and new payload formats.”
