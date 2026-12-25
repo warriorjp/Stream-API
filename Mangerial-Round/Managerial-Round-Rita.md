@@ -73,3 +73,7 @@ Likely follow-up questions
 ### 1. Why did you support both arrays instead of changing the existing mapping?
 
 “Because the immediate priority was to restore production functionality without breaking compatibility with the existing response structure. Supporting both arrays allowed the application to handle the old and new payload formats.”
+
+## 4. How do you prioritize tasks?
+**Answer:** 
+I prioritize based on business impact, urgency, dependencies, and effort. I communicate with stakeholders to clarify priorities, start high-impact work early, and raise risks proactively.
