@@ -926,3 +926,320 @@ private volatile boolean running = true;
 ```
 
 > `volatile` guarantees **visibility** but not **atomicity**. For compound operations (`count++`), use `synchronized` or `AtomicInteger`.
+>
+
+###Java Semaphore – Complete Interview Notes
+
+1. What is Semaphore in Java?
+   
+A Semaphore is a thread synchronization mechanism used to control how many threads can access a shared resource or execute a particular section of code simultaneously.
+
+Java provides the Semaphore class in the java.util.concurrent package.
+import java.util.concurrent.Semaphore;
+Simple real-world example:
+
+Imagine a parking area with 3 parking spaces.
+- Only 3 cars can park simultaneously.
+- If all spaces are occupied, other cars must wait.
+- When one car leaves, another car can enter.
+In Java, Semaphore uses permits instead of parking spaces.
+
+2. Why do we use Semaphore?
+The main purpose is controlling concurrent access to resources.
+
+Consider a Spring Boot microservice:
+- Your application receives 1,000 requests.
+- All requests call an external API.
+- The external API supports only 10 concurrent requests comfortably.
+If all 1,000 requests call the API simultaneously, it might become overloaded.
+
+We can use Semaphore to limit concurrent calls to 10.
+
+Other use cases:
+1. Limiting concurrent API calls.
+2. Controlling database or connection resource usage.
+3. Limiting parallel file processing.
+4. Controlling concurrent background tasks.
+5. Preventing downstream services from being overwhelmed.
+6. Managing access to expensive or limited resources.
+   
+3. How does Semaphore work?
+   
+Semaphore primarily provides two methods:
+Method	Purpose
+acquire()	Acquires a permit; waits if none are available
+release()	Releases a permit
+tryAcquire()	Tries to acquire without waiting
+availablePermits()	Returns currently available permits
+acquire(int permits)	Acquires multiple permits
+release(int permits)	Releases multiple permits
+
+Example:
+
+Semaphore semaphore = new Semaphore(3);
+Initially, 3 permits are available.
+Semaphore with 3 permits
+Permit 1
+Available
+Permit 2
+Available
+Permit 3
+Available
+
+Three threads can acquire these permits simultaneously.
+When a thread calls acquire(), one permit is consumed. When it calls release(), one permit is returned.
+
+5. Types of Semaphore
+   
+There are two commonly discussed types.
+
+A. Binary Semaphore
+
+Contains one permit.
+Semaphore semaphore = new Semaphore(1);
+Only one thread can hold the permit at a time.
+
+Use case: Allow only one thread at a time to access a particular resource.
+
+Important: A binary Semaphore is not exactly equivalent to a mutex because Java Semaphore does not require the acquiring thread to be the one that releases the permit.
+
+B. Counting Semaphore
+
+Contains multiple permits.
+Semaphore semaphore = new Semaphore(5);
+Up to five threads can hold permits simultaneously.
+
+Use case: Allow five concurrent API calls.
+
+5. Practical Java example
+   
+Suppose we have 5 threads, but only 2 should access a resource simultaneously.
+
+``` 
+import java.util.concurrent.Semaphore;
+
+public class SemaphoreExample {
+
+    private static final Semaphore semaphore = new Semaphore(2);
+
+    public static void main(String[] args) {
+
+        for (int i = 1; i <= 5; i++) {
+
+            int taskId = i;
+
+            new Thread(() -> {
+
+                boolean acquired = false;
+
+                try {
+                    semaphore.acquire();
+                    acquired = true;
+
+                    System.out.println("Thread " + taskId + " entered");
+
+                    Thread.sleep(3000);
+
+                    System.out.println("Thread " + taskId + " leaving");
+
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+
+                } finally {
+                    if (acquired) {
+                        semaphore.release();
+                    }
+                }
+
+            }).start();
+        }
+    }
+}
+```
+
+Expected behavior:
+
+- First two threads enter.
+- Remaining three threads wait.
+- When one thread releases a permit, another enters.
+- At most two threads hold permits at any moment.
+The exact thread order is not guaranteed.
+
+6. Advantages of Semaphore
+   
+Advantage:
+
+Controls concurrency	Limits how many threads access a resource simultaneously
+
+Prevents overload	Protects external APIs and downstream services
+
+Resource management	Controls access to limited resources
+
+Flexible	Supports one or multiple permits
+
+Thread coordination	Allows threads to wait until a permit becomes available
+
+Non-blocking option	tryAcquire() allows checking without waiting
+
+Fairness option	Can grant permits in FIFO waiting order when configured as fair
+
+Fair semaphore example:
+
+Semaphore semaphore = new Semaphore(3, true);
+The second parameter enables fairness.
+
+8. Disadvantages of Semaphore
+   
+Deadlock risk	Incorrect permit management can cause threads to wait indefinitely
+
+Permit leaks	Forgetting release() can permanently reduce available permits
+
+Complexity	Adds synchronization complexity to code
+
+Performance overhead	Threads may block and incur context-switching costs
+
+Incorrect permit release	Releasing too many permits can exceed the intended limit
+
+Doesn't guarantee fairness by default	Waiting threads may not acquire permits in FIFO order
+
+Doesn't coordinate multiple application instances	A normal Java Semaphore is local to one JVM
+
+Important: Always release a successfully acquired permit in a finally block.
+
+10. Semaphore vs synchronized vs AtomicInteger vs ReentrantLock
+    
+Feature	Semaphore	synchronized	AtomicInteger	ReentrantLock
+Main purpose	Limit concurrent access	Mutual exclusion	Atomic integer updates	Mutual exclusion
+Multiple threads allowed	Yes, based on permits	One at a time	Yes	One at a time
+Supports multiple permits	Yes	No	No	No
+Blocking support	Yes	Yes	Usually no	Yes
+Explicit unlock/release	release()	Automatic	Not needed	unlock()
+Typical use	Resource limiting	Critical sections	Counters	Advanced locking
+
+12. Semaphore with CompletableFuture
+    
+This is particularly useful when multiple asynchronous tasks call an external service.
+
+```
+ExecutorService executor =
+        Executors.newFixedThreadPool(10);
+
+Semaphore semaphore = new Semaphore(3);
+
+CompletableFuture<Void> future =
+        CompletableFuture.runAsync(() -> {
+
+            boolean acquired = false;
+
+            try {
+                semaphore.acquire();
+                acquired = true;
+
+                callExternalApi();
+
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+
+            } finally {
+                if (acquired) {
+                    semaphore.release();
+                }
+            }
+
+        }, executor);
+
+future.join();
+executor.shutdown();
+```
+
+Here:
+- ExecutorService manages worker threads.
+- Semaphore allows only 3 tasks to hold permits simultaneously.
+- Other tasks wait until a permit is available.
+Note: This example blocks worker threads while waiting for permits. For large workloads, consider limiting task submission or using a non-blocking admission strategy.
+
+10. Important interview questions
+    
+Q1. What is Semaphore?
+
+Semaphore is a synchronization mechanism that controls the number of threads accessing a shared resource simultaneously using permits.
+
+Q2. What is the difference between binary and counting Semaphore?
+
+Binary Semaphore has one permit, while counting Semaphore can have multiple permits.
+
+Q3. What happens when permits become zero?
+
+A thread calling acquire() waits until another thread releases a permit.
+
+Q4. What happens if we call release() without acquiring first?
+
+Java allows it. The number of available permits increases. It does not throw an exception merely because no permit was previously acquired.
+
+Q5. Is Semaphore thread-safe?
+
+Yes. Java's Semaphore is designed for concurrent access.
+
+Q6. Is Semaphore fair by default?
+
+No. By default, it is non-fair. Use new Semaphore(3, true) for fair acquisition ordering.
+
+Q7. Can Semaphore have zero permits?
+
+Yes.
+Semaphore semaphore = new Semaphore(0);
+Threads cannot acquire a permit until another thread releases one.
+
+Q8. Does Semaphore work across multiple microservice instances?
+
+No. A normal Java Semaphore coordinates threads only within its own JVM. For distributed concurrency control, use an appropriate distributed coordination mechanism.
+
+Q9. Does Semaphore guarantee that only one thread accesses a resource?
+
+Only if configured with one permit. With multiple permits, multiple threads can access the protected section.
+
+Q10. What is the difference between Semaphore and Rate Limiter?
+
+Semaphore limits simultaneous operations. A rate limiter controls how many operations are allowed over a period of time.
+11. Quick revision sheet
+Remember these 7 points
+1. Semaphore controls concurrent access.
+2. It works using permits.
+3. acquire() takes a permit.
+4. release() returns a permit.
+5. Binary Semaphore has one permit.
+6. Counting Semaphore has multiple permits.
+7. Always release acquired permits in finally.
+12. Test your understanding
+Semaphore knowledge check
+0/5 answered
+1. What is the primary purpose of Semaphore?
+Create threads
+Control concurrent access
+Store thread results
+Increase CPU speed
+
+2. Semaphore semaphore = new Semaphore(5). How many threads can hold permits simultaneously?
+1
+3
+5
+Unlimited
+
+3. What happens when no permits are available and acquire() is called?
+Returns false
+Throws an exception
+Waits
+Releases a permit
+
+4. Which method returns a permit?
+start()
+release()
+unlock()
+notify()
+
+5. Does a normal Semaphore coordinate multiple JVM instances?
+Yes
+No
+
+Submit answers
+My recommendation: After Semaphore, study CountDownLatch, CyclicBarrier, and ReentrantLock. These are frequently discussed together in Java multithreading interviews.
