@@ -77,3 +77,49 @@ Likely follow-up questions
 ## 4. How do you prioritize tasks?
 **Answer:** 
 I prioritize based on business impact, urgency, dependencies, and effort. I communicate with stakeholders to clarify priorities, start high-impact work early, and raise risks proactively.
+
+## 5. Tell me about a challenging project.
+**Answer:** 
+“One of the most challenging and exciting assignments I worked on was integrating the Barra Portfolio Optimization workflow into our Model Portfolio Management platform.
+
+The objective was to automate the portfolio optimization process by integrating our application with the Barra service. This involved retrieving optimization requests from Planeta, uploading the required portfolio data, triggering the optimization process, tracking its status, and finally retrieving the optimized portfolio weights for further calculations.
+
+The main challenge was handling multiple portfolios and their data uploads efficiently.
+
+For each portfolio, we had to upload multiple types of information, such as holdings, benchmark data, ESG information, exclusions, and other optimization inputs. These uploads were independent, so performing them sequentially would increase the overall processing time.
+
+At that point, I was not very experienced with multithreading and asynchronous programming, so designing this flow was a challenging learning experience for me.
+
+I started by understanding the complete business flow and breaking the implementation into smaller steps. I explored Java's CompletableFuture and thread pools to execute independent upload operations concurrently.
+
+Another important challenge was managing the asynchronous execution properly. We needed to collect the results of all the upload operations, ensure that the required uploads were successful, and only then trigger the Barra optimization API.
+
+After triggering optimization, Barra returned a Job ID because the optimization process was asynchronous. We had to track the job status and retrieve the optimized portfolio weights once the job was completed.
+
+Apart from the technical implementation, I was also responsible for coordinating with the Barra team to understand their API contracts, required payload structures, response formats, and integration dependencies.
+
+The result was that we successfully implemented the end-to-end Barra integration workflow, including concurrent data uploads, asynchronous job tracking, and retrieval of optimized portfolio weights. This automated an important part of the model portfolio optimization process and improved processing efficiency.
+
+Personally, this assignment helped me gain practical experience with Java concurrency, asynchronous programming, external API integrations, and cross-team coordination.
+
+The biggest takeaway for me was that when working on a challenging feature, it is important to understand the complete business flow first, break the problem into smaller components, and then choose the right technical approach.”
+
+### 1. Why did you use CompletableFuture instead of normal threads?
+
+“I used CompletableFuture because we had multiple independent upload operations for each portfolio, such as holdings, benchmark, ESG, and exclusions.
+
+Executing them sequentially would increase the overall processing time. By using CompletableFuture, we could execute these independent operations concurrently.
+
+Compared with manually creating threads, CompletableFuture provides a higher-level way to manage asynchronous tasks, combine their execution, wait for completion, and handle exceptions.
+
+It also helped us coordinate the workflow because we needed all required uploads to complete successfully before triggering Barra optimization.”
+
+### 2. How did you ensure all uploads completed before triggering optimization?
+
+“We used CompletableFuture.allOf() to coordinate the independent upload operations.
+
+We initiated the required uploads concurrently and collected their CompletableFuture instances. Then we used allOf() to wait until all the upload operations completed.
+
+Only after successful completion of all required uploads did we proceed to trigger the Barra optimization API.
+
+We also needed exception handling because if any mandatory upload failed, we should not trigger optimization with incomplete portfolio data.”
