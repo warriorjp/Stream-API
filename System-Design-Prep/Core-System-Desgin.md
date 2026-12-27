@@ -816,6 +816,16 @@ If you want per-endpoint or per-user rate limiting, you can configure it in the 
 - **Parameters:** Bucket size and refill rate.
 - **Pros:** Easy to implement, memory-efficient, supports traffic bursts.
 - **Cons:** Requires careful parameter tuning.
+  
+**Example:**
+
+- Bucket capacity = 100 tokens.
+- Refill rate = 10 tokens per second.
+- Every request consumes 1 token.
+  
+If 100 requests arrive together, all 100 can be accepted.
+
+After that, the bucket gets 10 new tokens every second, so approximately 10 more requests can be accepted per second while the bucket is empty.
 
 **2.Leaking Bucket**
 <div style="margin-left:2rem">
